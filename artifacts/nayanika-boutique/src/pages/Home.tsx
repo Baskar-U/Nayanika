@@ -36,13 +36,13 @@ export function Home() {
           <img
             src="/images/hero-fashion.png"
             alt="Nayanika – Luxury Indian Fashion"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-[70%_5%]"
           />
         </motion.div>
 
-        {/* Gradient overlays — left-heavy so text is always readable */}
-        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/85 to-[#FFFDF9]/10" />
-        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#FFFDF9]/90 via-transparent to-transparent" />
+        {/* Gradient overlays — solid left column for text, clears sharply so face is vivid */}
+        <div className="absolute inset-0 z-[1]" style={{background: "linear-gradient(to right, #FFFDF9 0%, #FFFDF9 35%, rgba(255,253,249,0.55) 52%, transparent 68%)"}} />
+        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#FFFDF9]/70 via-transparent to-transparent" />
 
         {/* Main hero content */}
         <motion.div
