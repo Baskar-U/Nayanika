@@ -36,7 +36,7 @@ export function Home() {
           <img
             src="/images/hero-fashion.png"
             alt="Nayanika – Luxury Indian Fashion"
-            className="w-full h-full object-cover object-[70%_5%]"
+            className="w-full h-full object-cover object-[90%_5%]"
           />
         </motion.div>
 
