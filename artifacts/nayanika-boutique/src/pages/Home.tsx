@@ -29,133 +29,110 @@ export function Home() {
     <div className="flex flex-col min-h-screen">
 
       {/* ── HERO ── */}
-      <section ref={heroRef} className="relative min-h-screen flex flex-col overflow-hidden bg-[#FFFDF9]">
+      <section ref={heroRef} className="relative min-h-screen flex flex-col overflow-hidden">
 
-        {/* Soft background gradient layer */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-br from-[#FDF0F0] via-[#FFFDF9] to-[#FFF8F5]" />
+        {/* Full-bleed background image with parallax */}
+        <motion.div style={{ y: heroY }} className="absolute inset-0 z-0 scale-105">
+          <img
+            src="/images/hero-fashion.png"
+            alt="Nayanika – Luxury Indian Fashion"
+            className="w-full h-full object-cover object-center"
+          />
+        </motion.div>
 
-        {/* Decorative floating blobs */}
-        <div className="absolute top-24 left-1/4 w-96 h-96 bg-[#E8B4B8]/15 rounded-full blur-3xl pointer-events-none z-0" />
-        <div className="absolute bottom-32 left-8 w-64 h-64 bg-[#F3E8FF]/30 rounded-full blur-3xl pointer-events-none z-0" />
+        {/* Gradient overlays — left-heavy so text is always readable */}
+        <div className="absolute inset-0 z-[1] bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/85 to-[#FFFDF9]/10" />
+        <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#FFFDF9]/90 via-transparent to-transparent" />
 
-        {/* Main hero content — split layout */}
+        {/* Main hero content */}
         <motion.div
           style={{ opacity: heroOpacity }}
           className="relative z-10 flex-1 flex items-center"
         >
-          <div className="w-full flex flex-col lg:flex-row items-center min-h-[calc(100vh-80px)] pt-24">
+          <div className="container mx-auto px-8 md:px-16 xl:px-24 pt-36 pb-16">
+            <div className="max-w-2xl">
 
-            {/* LEFT — Text content */}
-            <div className="flex-1 flex items-center justify-center lg:justify-start px-8 md:px-16 xl:px-24 py-12 lg:py-0">
-              <div className="max-w-xl">
-
-                {/* Label pill */}
-                <motion.div variants={fadeUp} custom={0} initial="hidden" animate="show">
-                  <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-[#F8E8E8] border border-[#E8B4B8]/40 text-[#B07A7E] text-xs tracking-[0.15em] uppercase font-semibold mb-7">
-                    <img src="/images/nayanika-logo-mark.png" alt="" className="w-3.5 h-3.5 object-contain" />
-                    Luxury Indian Fashion
-                  </span>
-                </motion.div>
-
-                {/* Headline */}
-                <motion.h1
-                  variants={fadeUp}
-                  custom={1}
-                  initial="hidden"
-                  animate="show"
-                  className="text-5xl sm:text-6xl md:text-7xl font-serif font-semibold leading-[1.05] text-[#333333] mb-6"
-                >
-                  Elegance in
-                  <br />
-                  <span className="italic text-[#E8B4B8] relative">
-                    Every Stitch
-                    <svg className="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 300 8" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M2 6C50 2 100 1 150 3C200 5 250 6 298 3" stroke="#E8B4B8" strokeWidth="2.5" strokeLinecap="round" />
-                    </svg>
-                  </span>
-                </motion.h1>
-
-                {/* Subtitle */}
-                <motion.p
-                  variants={fadeUp}
-                  custom={2}
-                  initial="hidden"
-                  animate="show"
-                  className="text-base md:text-lg text-[#333333]/65 mb-10 leading-relaxed max-w-md font-light"
-                >
-                  Custom designed ethnic &amp; bridal wear, crafted just for you. Step into a world of whispered elegance and heirloom-quality pieces.
-                </motion.p>
-
-                {/* CTAs */}
-                <motion.div
-                  variants={fadeUp}
-                  custom={3}
-                  initial="hidden"
-                  animate="show"
-                  className="flex flex-col sm:flex-row gap-3"
-                >
-                  <Button
-                    asChild
-                    size="lg"
-                    className="rounded-full px-8 py-6 bg-[#E8B4B8] hover:bg-[#d9a0a4] text-white font-semibold text-sm tracking-wide shadow-[0_8px_30px_rgba(232,180,184,0.4)] hover:shadow-[0_8px_20px_rgba(232,180,184,0.5)] transition-all duration-300 border-0"
-                    data-testid="button-explore-collection"
-                  >
-                    <Link href="/collections">
-                      Explore Collection
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Link>
-                  </Button>
-                  <Button
-                    asChild
-                    size="lg"
-                    variant="outline"
-                    className="rounded-full px-8 py-6 border-[#E8B4B8]/60 text-[#B07A7E] hover:bg-[#F8E8E8] hover:border-[#E8B4B8] font-semibold text-sm tracking-wide transition-all duration-300 bg-white/70 backdrop-blur-sm"
-                    data-testid="button-book-consultation"
-                  >
-                    <Link href="/custom-design">Book Consultation</Link>
-                  </Button>
-                </motion.div>
-              </div>
-            </div>
-
-            {/* RIGHT — Fashion model image */}
-            <motion.div
-              initial={{ opacity: 0, x: 60, scale: 0.97 }}
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              transition={{ duration: 1, ease: [0.22, 1, 0.36, 1], delay: 0.2 }}
-              className="relative flex-shrink-0 w-full lg:w-[45%] xl:w-[42%] flex justify-center lg:justify-end items-end lg:items-end h-[60vw] lg:h-full lg:min-h-[calc(100vh-80px)] px-6 lg:px-0"
-            >
-              {/* Decorative arch/shape behind the image */}
-              <div className="absolute inset-x-4 lg:inset-x-0 bottom-0 top-8 bg-gradient-to-b from-[#F8E8E8]/60 to-[#E8B4B8]/25 rounded-t-[60%] lg:rounded-tl-[50%] lg:rounded-tr-none" />
-
-              {/* Decorative dots */}
-              <div className="absolute top-16 right-8 hidden xl:grid grid-cols-4 gap-2.5 opacity-25 pointer-events-none">
-                {Array.from({ length: 16 }).map((_, i) => (
-                  <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#E8B4B8]" />
-                ))}
-              </div>
-
-              {/* The hero fashion image */}
-              <motion.img
-                src="/images/hero-fashion.png"
-                alt="Nayanika – Luxury Indian Fashion"
-                style={{ y: heroY }}
-                className="relative z-10 w-auto h-full max-h-[90vh] lg:max-h-screen object-contain object-bottom drop-shadow-2xl"
-              />
-
-              {/* Floating badge — new arrivals */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.8 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.9, duration: 0.5, type: "spring" }}
-                className="absolute bottom-20 left-6 lg:left-8 z-20 bg-white/90 backdrop-blur-md rounded-2xl px-4 py-3 shadow-xl border border-[#F8E8E8]"
-              >
-                <p className="text-[10px] uppercase tracking-widest text-[#B07A7E] font-semibold">New Arrivals</p>
-                <p className="text-sm font-serif font-semibold text-[#333333] mt-0.5">Bridal 2026 ✦</p>
+              {/* Label pill */}
+              <motion.div variants={fadeUp} custom={0} initial="hidden" animate="show" className="mb-8">
+                <span className="inline-flex items-center gap-2 py-2 px-5 rounded-full bg-white/80 backdrop-blur-sm border border-[#E8B4B8]/50 text-[#B07A7E] text-xs tracking-[0.18em] uppercase font-semibold shadow-sm">
+                  <img src="/images/nayanika-logo-mark.png" alt="" className="w-4 h-4 object-contain" />
+                  Luxury Indian Fashion
+                </span>
               </motion.div>
-            </motion.div>
 
+              {/* Headline */}
+              <motion.h1
+                variants={fadeUp}
+                custom={1}
+                initial="hidden"
+                animate="show"
+                className="text-6xl sm:text-7xl md:text-8xl xl:text-9xl font-serif font-semibold leading-[1.02] text-[#2C2020] mb-8"
+              >
+                Elegance
+                <br />
+                <span className="italic text-[#C9888D] relative inline-block">
+                  in Every
+                  <svg className="absolute -bottom-3 left-0 w-full" height="10" viewBox="0 0 400 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 8C70 2 140 1 200 4C260 7 330 8 398 4" stroke="#E8B4B8" strokeWidth="3" strokeLinecap="round" />
+                  </svg>
+                </span>
+                <br />
+                Stitch
+              </motion.h1>
+
+              {/* Subtitle */}
+              <motion.p
+                variants={fadeUp}
+                custom={2}
+                initial="hidden"
+                animate="show"
+                className="text-base md:text-xl text-[#3D2B2B]/70 mb-12 leading-relaxed max-w-md font-light"
+              >
+                Custom designed ethnic &amp; bridal wear, crafted just for you. Step into a world of whispered elegance and heirloom-quality pieces.
+              </motion.p>
+
+              {/* CTAs */}
+              <motion.div
+                variants={fadeUp}
+                custom={3}
+                initial="hidden"
+                animate="show"
+                className="flex flex-col sm:flex-row gap-4"
+              >
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-full px-10 py-7 text-base bg-[#C9888D] hover:bg-[#b87378] text-white font-semibold tracking-wide shadow-[0_12px_40px_rgba(201,136,141,0.45)] hover:shadow-[0_12px_30px_rgba(201,136,141,0.55)] transition-all duration-300 border-0"
+                  data-testid="button-explore-collection"
+                >
+                  <Link href="/collections">
+                    Explore Collection
+                    <ArrowRight className="w-5 h-5 ml-2" />
+                  </Link>
+                </Button>
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="rounded-full px-10 py-7 text-base border-2 border-[#C9888D]/50 text-[#9A5C60] hover:bg-white hover:border-[#C9888D] font-semibold tracking-wide transition-all duration-300 bg-white/60 backdrop-blur-sm"
+                  data-testid="button-book-consultation"
+                >
+                  <Link href="/custom-design">Book Consultation</Link>
+                </Button>
+              </motion.div>
+            </div>
           </div>
+        </motion.div>
+
+        {/* Floating badge — new arrivals (pinned bottom-right of hero) */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.0, duration: 0.6, type: "spring" }}
+          className="absolute bottom-28 right-8 md:right-16 z-20 bg-white/90 backdrop-blur-md rounded-2xl px-5 py-4 shadow-2xl border border-[#F8E8E8] hidden md:block"
+        >
+          <p className="text-[10px] uppercase tracking-widest text-[#B07A7E] font-semibold">New Arrivals</p>
+          <p className="text-sm font-serif font-semibold text-[#333333] mt-0.5">Bridal Collection 2026 ✦</p>
         </motion.div>
 
         {/* Stats strip — bottom of hero */}
