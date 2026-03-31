@@ -1,6 +1,6 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { ShoppingBag, Heart, Menu, X, Package, Sparkles } from "lucide-react";
+import { ShoppingBag, Heart, Menu, X, Package } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -53,7 +53,11 @@ export function Navbar() {
 
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 flex-shrink-0 z-10 group" data-testid="link-logo">
-            <Sparkles className={`w-4 h-4 transition-colors duration-300 ${scrolled ? "text-[#E8B4B8]" : "text-[#E8B4B8]"}`} />
+            <img
+              src="/images/nayanika-logo-mark.png"
+              alt="Nayanika Logo"
+              className="w-8 h-8 md:w-9 md:h-9 object-contain transition-transform duration-300 group-hover:scale-110"
+            />
             <span className={`text-xl md:text-2xl font-semibold tracking-wide font-serif transition-colors duration-300 ${scrolled ? "text-foreground" : "text-foreground"}`}>
               Nayanika
             </span>
@@ -158,7 +162,7 @@ export function Navbar() {
               {/* Menu Header */}
               <div className="flex justify-between items-center px-6 py-5 border-b border-[#F8E8E8]">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#E8B4B8]" />
+                  <img src="/images/nayanika-logo-mark.png" alt="Nayanika" className="w-7 h-7 object-contain" />
                   <span className="text-xl font-semibold font-serif text-foreground">Nayanika</span>
                 </div>
                 <button

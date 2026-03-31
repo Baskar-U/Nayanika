@@ -60,6 +60,18 @@ uri = "file://artifacts/nayanika-boutique/public/images/blouse-velvet.png"
 type = "image"
 title = "Velvet Bridal Blouse"
 
+[[generated]]
+id = "H8pQEhsSgGjCFmMl4pg26"
+uri = "file://artifacts/nayanika-boutique/public/images/nayanika-logo-mark.png"
+type = "image"
+title = "nayanika logo mark lotus"
+
+[[generated]]
+id = "WOPEurhDjK8hlOFBksKrz"
+uri = "file://artifacts/nayanika-boutique/public/images/hero-fashion.png"
+type = "image"
+title = "hero indian fashion model saree"
+
 [[outputs]]
 id = "jmKiPdDhyCK7mhk30Gl4z"
 uri = "file://artifacts/nayanika-boutique/public/images/hero-bg.jpg"
