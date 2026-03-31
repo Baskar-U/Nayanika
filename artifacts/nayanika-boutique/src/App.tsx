@@ -15,6 +15,7 @@ import { ProductDetail } from "@/pages/ProductDetail";
 import { Cart } from "@/pages/Cart";
 import { Checkout } from "@/pages/Checkout";
 import { OrderTracking } from "@/pages/OrderTracking";
+import { MyOrders } from "@/pages/MyOrders";
 import { CustomDesign } from "@/pages/CustomDesign";
 import { Gallery } from "@/pages/Gallery";
 import { About } from "@/pages/About";
@@ -36,6 +37,7 @@ function Router() {
             <Route path="/cart" component={Cart} />
             <Route path="/checkout" component={Checkout} />
             <Route path="/order-tracking" component={OrderTracking} />
+            <Route path="/my-orders" component={MyOrders} />
             <Route path="/custom-design" component={CustomDesign} />
             <Route path="/gallery" component={Gallery} />
             <Route path="/about" component={About} />

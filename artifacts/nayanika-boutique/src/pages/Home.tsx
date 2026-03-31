@@ -1,182 +1,396 @@
-import { useState } from "react";
+import { useRef } from "react";
 import { Link } from "wouter";
-import { motion } from "framer-motion";
-import { ArrowRight, Star, Heart } from "lucide-react";
+import { motion, useScroll, useTransform } from "framer-motion";
+import { ArrowRight, Star, Heart, Sparkles, ChevronDown } from "lucide-react";
 import { products, testimonials, galleryImages } from "@/lib/data";
 import { ProductCard } from "@/components/ProductCard";
 import { Button } from "@/components/ui/button";
 
+const fadeUp = {
+  hidden: { opacity: 0, y: 32 },
+  show: (i = 0) => ({ opacity: 1, y: 0, transition: { duration: 0.7, delay: i * 0.12, ease: [0.25, 0.46, 0.45, 0.94] } }),
+};
+
+const stats = [
+  { value: "1200+", label: "Happy Clients" },
+  { value: "5000+", label: "Outfits Crafted" },
+  { value: "12", label: "Years of Magic" },
+  { value: "100%", label: "Custom Made" },
+];
+
 export function Home() {
   const featuredProducts = products.slice(0, 4);
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
+  const heroY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
 
   return (
     <div className="flex flex-col min-h-screen">
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center pt-20 overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="/images/hero-bg.png" 
-            alt="Nayanika Boutique Interior" 
-            className="w-full h-full object-cover opacity-60"
+
+      {/* ── HERO ── */}
+      <section ref={heroRef} className="relative min-h-screen flex flex-col overflow-hidden">
+
+        {/* Parallax background image */}
+        <motion.div style={{ y: heroY }} className="absolute inset-0 z-0">
+          <img
+            src="/images/hero-bg.png"
+            alt="Nayanika Boutique"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-background/90 via-background/70 to-transparent" />
+          {/* Layered gradient: right side fades to ivory */}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9]/95 via-[#FFFDF9]/80 to-[#FFFDF9]/20" />
+          <div className="absolute inset-0 bg-gradient-to-t from-[#FFFDF9] via-transparent to-transparent" />
+        </motion.div>
+
+        {/* Decorative floating blobs */}
+        <div className="absolute top-32 right-12 w-80 h-80 bg-[#E8B4B8]/20 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-40 right-1/4 w-56 h-56 bg-[#F3E8FF]/40 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-1/2 left-8 w-40 h-40 bg-[#F8E8E8]/60 rounded-full blur-2xl pointer-events-none" />
+
+        {/* Decorative dots grid — top-right */}
+        <div className="absolute top-24 right-8 hidden xl:grid grid-cols-5 gap-3 opacity-20 pointer-events-none">
+          {Array.from({ length: 25 }).map((_, i) => (
+            <div key={i} className="w-1.5 h-1.5 rounded-full bg-[#E8B4B8]" />
+          ))}
         </div>
-        
-        <div className="container mx-auto px-4 md:px-8 relative z-10">
-          <div className="max-w-2xl">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
-            >
-              <span className="inline-block py-1 px-3 rounded-full bg-primary/50 text-foreground/80 text-sm tracking-widest uppercase mb-6">
-                Luxury Indian Fashion
-              </span>
-              <h1 className="text-5xl md:text-7xl font-semibold leading-tight mb-6 text-foreground font-serif">
-                Elegance in <br/><span className="text-secondary italic">Every Stitch</span>
-              </h1>
-              <p className="text-lg md:text-xl text-foreground/80 mb-10 leading-relaxed font-light">
-                Custom designed ethnic and bridal wear, crafted just for you. Step into a world of whispered elegance and heirloom-quality pieces.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button asChild size="lg" className="bg-secondary hover:bg-secondary/90 text-white rounded-full px-8 font-medium">
-                  <Link href="/collections">Explore Collection</Link>
+
+        {/* Main hero content */}
+        <motion.div
+          style={{ opacity: heroOpacity }}
+          className="relative z-10 flex-1 flex items-center"
+        >
+          <div className="container mx-auto px-5 md:px-10 pt-28 pb-10">
+            <div className="max-w-xl lg:max-w-2xl">
+
+              {/* Label pill */}
+              <motion.div variants={fadeUp} custom={0} initial="hidden" animate="show">
+                <span className="inline-flex items-center gap-1.5 py-1.5 px-4 rounded-full bg-[#F8E8E8] border border-[#E8B4B8]/40 text-[#B07A7E] text-xs tracking-[0.15em] uppercase font-semibold mb-7">
+                  <Sparkles className="w-3 h-3" />
+                  Luxury Indian Fashion
+                </span>
+              </motion.div>
+
+              {/* Headline */}
+              <motion.h1
+                variants={fadeUp}
+                custom={1}
+                initial="hidden"
+                animate="show"
+                className="text-5xl sm:text-6xl md:text-7xl xl:text-8xl font-serif font-semibold leading-[1.05] text-[#333333] mb-6"
+              >
+                Elegance in
+                <br />
+                <span className="italic text-[#E8B4B8] relative">
+                  Every Stitch
+                  {/* Underline flourish */}
+                  <svg className="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 300 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M2 6C50 2 100 1 150 3C200 5 250 6 298 3" stroke="#E8B4B8" strokeWidth="2.5" strokeLinecap="round" />
+                  </svg>
+                </span>
+              </motion.h1>
+
+              {/* Subtitle */}
+              <motion.p
+                variants={fadeUp}
+                custom={2}
+                initial="hidden"
+                animate="show"
+                className="text-base md:text-lg text-[#333333]/70 mb-10 leading-relaxed max-w-lg font-light"
+              >
+                Custom designed ethnic &amp; bridal wear, crafted just for you. Step into a world of whispered elegance and heirloom-quality pieces.
+              </motion.p>
+
+              {/* CTAs */}
+              <motion.div
+                variants={fadeUp}
+                custom={3}
+                initial="hidden"
+                animate="show"
+                className="flex flex-col sm:flex-row gap-3"
+              >
+                <Button
+                  asChild
+                  size="lg"
+                  className="rounded-full px-8 py-6 bg-[#E8B4B8] hover:bg-[#d9a0a4] text-white font-semibold text-sm tracking-wide shadow-[0_8px_30px_rgba(232,180,184,0.4)] hover:shadow-[0_8px_20px_rgba(232,180,184,0.5)] transition-all duration-300 border-0"
+                  data-testid="button-explore-collection"
+                >
+                  <Link href="/collections">
+                    Explore Collection
+                    <ArrowRight className="w-4 h-4 ml-2" />
+                  </Link>
                 </Button>
-                <Button asChild size="lg" variant="outline" className="rounded-full px-8 bg-white/50 backdrop-blur-sm border-secondary/20 hover:bg-white/80">
+                <Button
+                  asChild
+                  size="lg"
+                  variant="outline"
+                  className="rounded-full px-8 py-6 border-[#E8B4B8]/60 text-[#B07A7E] hover:bg-[#F8E8E8] hover:border-[#E8B4B8] font-semibold text-sm tracking-wide transition-all duration-300 bg-white/70 backdrop-blur-sm"
+                  data-testid="button-book-consultation"
+                >
                   <Link href="/custom-design">Book Consultation</Link>
                 </Button>
-              </div>
-            </motion.div>
+              </motion.div>
+            </div>
           </div>
-        </div>
+        </motion.div>
+
+        {/* Stats strip — bottom of hero */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.9, duration: 0.7 }}
+          className="relative z-10 bg-white/80 backdrop-blur-md border-t border-[#F8E8E8]"
+        >
+          <div className="container mx-auto px-5 md:px-10">
+            <div className="grid grid-cols-2 md:grid-cols-4 divide-x divide-[#F8E8E8]">
+              {stats.map((stat, i) => (
+                <div key={i} className="flex flex-col items-center py-5 md:py-6 px-4">
+                  <span className="text-2xl md:text-3xl font-serif font-semibold text-[#E8B4B8]">{stat.value}</span>
+                  <span className="text-[10px] md:text-xs uppercase tracking-[0.12em] text-[#333333]/50 font-medium mt-1">{stat.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Scroll hint */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4, duration: 0.6 }}
+          className="absolute bottom-24 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-[#E8B4B8]/70 hidden md:flex pointer-events-none"
+        >
+          <span className="text-[9px] uppercase tracking-[0.2em] font-medium">Scroll</span>
+          <motion.div
+            animate={{ y: [0, 6, 0] }}
+            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+          >
+            <ChevronDown className="w-4 h-4" />
+          </motion.div>
+        </motion.div>
       </section>
 
-      {/* Categories Section */}
+
+      {/* ── CATEGORIES ── */}
       <section className="py-24 bg-white">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-semibold mb-4">Discover the Magic</h2>
-            <p className="text-foreground/60 max-w-2xl mx-auto">Explore our carefully curated categories designed to make you feel beautiful on every occasion.</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="container mx-auto px-5 md:px-10">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-14"
+          >
+            <p className="text-xs uppercase tracking-[0.18em] text-[#E8B4B8] font-semibold mb-3">Our Collections</p>
+            <h2 className="text-3xl md:text-4xl font-serif font-semibold text-[#333333]">Discover the Magic</h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {[
-              { title: "Bridal Wear", image: "/images/bridal-lehenga.png", link: "/collections?category=Bridal Wear" },
-              { title: "Silk Sarees", image: "/images/saree-kanjivaram.png", link: "/collections?category=Sarees" },
-              { title: "Designer Blouses", image: "/images/blouse-mirror.png", link: "/collections?category=Designer Blouses" },
+              { title: "Bridal Wear", desc: "Heirloom pieces for your forever moment", image: "/images/bridal-lehenga.png", link: "/collections?category=Bridal Wear" },
+              { title: "Silk Sarees", desc: "Timeless drapes woven with artistry", image: "/images/saree-kanjivaram.png", link: "/collections?category=Sarees" },
+              { title: "Designer Blouses", desc: "Custom-crafted to complete the look", image: "/images/blouse-mirror.png", link: "/collections?category=Designer Blouses" },
             ].map((cat, i) => (
-              <Link key={i} href={cat.link} className="group relative rounded-2xl overflow-hidden aspect-[4/5] block">
-                <img src={cat.image} alt={cat.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent flex flex-col justify-end p-8">
-                  <h3 className="text-2xl font-medium text-white mb-2">{cat.title}</h3>
-                  <div className="flex items-center text-white/90 text-sm group-hover:text-secondary transition-colors">
-                    <span>Shop Now</span>
-                    <ArrowRight className="w-4 h-4 ml-2 transform group-hover:translate-x-2 transition-transform" />
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1, duration: 0.6 }}
+              >
+                <Link href={cat.link} className="group relative rounded-3xl overflow-hidden aspect-[4/5] block" data-testid={`card-category-${i}`}>
+                  <img src={cat.image} alt={cat.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-106" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+                  <div className="absolute bottom-0 left-0 right-0 p-7 translate-y-2 group-hover:translate-y-0 transition-transform duration-300">
+                    <h3 className="text-2xl font-serif font-medium text-white mb-1">{cat.title}</h3>
+                    <p className="text-white/70 text-sm mb-3 font-light">{cat.desc}</p>
+                    <div className="flex items-center text-[#E8B4B8] text-sm font-medium opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                      Shop Now <ArrowRight className="w-4 h-4 ml-1.5" />
+                    </div>
                   </div>
-                </div>
-              </Link>
+                </Link>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Featured Products */}
-      <section className="py-24 bg-primary/10">
-        <div className="container mx-auto px-4 md:px-8">
+
+      {/* ── FEATURED PRODUCTS ── */}
+      <section className="py-24 bg-[#FFFDF9]">
+        <div className="container mx-auto px-5 md:px-10">
           <div className="flex justify-between items-end mb-12">
-            <div>
-              <h2 className="text-3xl md:text-4xl font-semibold mb-4">Featured Additions</h2>
-              <p className="text-foreground/60">Our latest handcrafted masterpieces.</p>
-            </div>
-            <Link href="/collections" className="hidden md:flex items-center text-secondary font-medium hover:text-foreground transition-colors">
-              View All <ArrowRight className="w-4 h-4 ml-2" />
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <p className="text-xs uppercase tracking-[0.18em] text-[#E8B4B8] font-semibold mb-2">Just Arrived</p>
+              <h2 className="text-3xl md:text-4xl font-serif font-semibold text-[#333333]">Featured Creations</h2>
+            </motion.div>
+            <Link href="/collections" className="hidden md:flex items-center gap-1 text-sm text-[#E8B4B8] font-medium hover:text-[#B07A7E] transition-colors" data-testid="link-view-all">
+              View All <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {featuredProducts.map((product, i) => (
-              <ProductCard key={product.id} product={product} index={i} />
+              <motion.div
+                key={product.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08, duration: 0.5 }}
+              >
+                <ProductCard product={product} index={i} />
+              </motion.div>
             ))}
           </div>
-          
+
           <div className="mt-10 text-center md:hidden">
-            <Button asChild variant="outline" className="rounded-full">
+            <Button asChild variant="outline" className="rounded-full border-[#E8B4B8]/50 text-[#B07A7E]">
               <Link href="/collections">View All Collections</Link>
             </Button>
           </div>
         </div>
       </section>
 
-      {/* About Teaser */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="flex flex-col md:flex-row items-center gap-16">
-            <div className="w-full md:w-1/2 relative">
-              <div className="aspect-[4/5] rounded-t-full rounded-b-2xl overflow-hidden border-8 border-white elegant-shadow relative z-10">
+
+      {/* ── ABOUT TEASER ── */}
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-5 md:px-10">
+          <div className="flex flex-col md:flex-row items-center gap-14 lg:gap-20">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="w-full md:w-1/2 relative"
+            >
+              <div className="aspect-[4/5] rounded-t-full rounded-b-3xl overflow-hidden border-8 border-[#F8E8E8] relative z-10 shadow-xl">
                 <img src="/images/about-designer.png" alt="Nayanika Designer" className="w-full h-full object-cover" />
               </div>
-              <div className="absolute -bottom-6 -right-6 w-48 h-48 bg-secondary/20 rounded-full z-0 blur-2xl"></div>
-              <div className="absolute -top-6 -left-6 w-32 h-32 bg-primary/40 rounded-full z-0 blur-xl"></div>
-            </div>
-            <div className="w-full md:w-1/2">
-              <h2 className="text-3xl md:text-4xl font-semibold mb-6">Crafted with Love,<br/>Tailored for You.</h2>
-              <p className="text-foreground/70 text-lg leading-relaxed mb-6 font-light">
+              <div className="absolute -bottom-8 -right-8 w-52 h-52 bg-[#E8B4B8]/15 rounded-full z-0 blur-3xl" />
+              <div className="absolute -top-8 -left-8 w-40 h-40 bg-[#F3E8FF]/40 rounded-full z-0 blur-2xl" />
+              {/* floating card */}
+              <div className="absolute bottom-10 -right-6 bg-white rounded-2xl shadow-lg px-5 py-4 z-20 hidden md:block border border-[#F8E8E8]">
+                <p className="text-2xl font-serif font-semibold text-[#E8B4B8]">12+</p>
+                <p className="text-xs text-[#333333]/60 uppercase tracking-wider mt-0.5">Years of Craft</p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7 }}
+              className="w-full md:w-1/2"
+            >
+              <p className="text-xs uppercase tracking-[0.18em] text-[#E8B4B8] font-semibold mb-4">Our Story</p>
+              <h2 className="text-3xl md:text-4xl font-serif font-semibold text-[#333333] mb-6 leading-tight">
+                Crafted with Love,<br />Tailored for You.
+              </h2>
+              <p className="text-[#333333]/65 text-base leading-relaxed mb-5 font-light">
                 At Nayanika, we believe that every woman deserves to feel magical. Our boutique is a sunlit haven where dreams take the shape of silk, zari, and meticulous hand-embroidery.
               </p>
-              <p className="text-foreground/70 text-lg leading-relaxed mb-8 font-light">
-                We don't just sell clothes; we create heirlooms. From choosing the softest fabrics to the final fitting, every step is a celebration of your unique beauty.
+              <p className="text-[#333333]/65 text-base leading-relaxed mb-8 font-light">
+                We don't just sell clothes — we create heirlooms. From choosing the softest fabrics to the final fitting, every step is a celebration of your unique beauty.
               </p>
-              <Button asChild className="rounded-full bg-foreground text-white hover:bg-foreground/90">
+              <div className="flex flex-wrap gap-3 mb-8">
+                {["Custom-Crafted", "Premium Fabrics", "Personal Consultation", "Pan India Delivery"].map((tag) => (
+                  <span key={tag} className="px-4 py-1.5 rounded-full bg-[#F8E8E8] text-[#B07A7E] text-xs font-semibold tracking-wide">{tag}</span>
+                ))}
+              </div>
+              <Button asChild className="rounded-full bg-[#333333] text-white hover:bg-[#333333]/90 px-7" data-testid="button-our-story">
                 <Link href="/about">Read Our Story</Link>
               </Button>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
-      <section className="py-24 bg-primary/20 overflow-hidden relative">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-semibold mb-4">Words of Love</h2>
-            <p className="text-foreground/60">What our beautiful clients say.</p>
-          </div>
-          
-          <div className="flex overflow-x-auto pb-8 snap-x snap-mandatory hide-scrollbar gap-6">
-            {testimonials.map((t) => (
-              <div key={t.id} className="min-w-[300px] md:min-w-[400px] bg-white p-8 rounded-2xl elegant-shadow snap-center flex-shrink-0">
-                <div className="flex mb-4">
-                  {[1,2,3,4,5].map(star => <Star key={star} className="w-4 h-4 fill-secondary text-secondary" />)}
+
+      {/* ── TESTIMONIALS ── */}
+      <section className="py-24 bg-[#F8E8E8]/40 overflow-hidden">
+        <div className="container mx-auto px-5 md:px-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-14"
+          >
+            <p className="text-xs uppercase tracking-[0.18em] text-[#E8B4B8] font-semibold mb-3">Testimonials</p>
+            <h2 className="text-3xl md:text-4xl font-serif font-semibold text-[#333333]">Words of Love</h2>
+          </motion.div>
+
+          <div className="flex overflow-x-auto pb-6 snap-x snap-mandatory gap-5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+            {testimonials.map((t, i) => (
+              <motion.div
+                key={t.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.07 }}
+                className="min-w-[280px] md:min-w-[360px] bg-white p-8 rounded-3xl shadow-[0_4px_24px_rgba(232,180,184,0.12)] snap-center flex-shrink-0 border border-[#F8E8E8]"
+                data-testid={`card-testimonial-${t.id}`}
+              >
+                <div className="flex mb-5">
+                  {[1, 2, 3, 4, 5].map((s) => <Star key={s} className="w-4 h-4 fill-[#E8B4B8] text-[#E8B4B8]" />)}
                 </div>
-                <p className="text-foreground/80 italic mb-6 leading-relaxed">"{t.quote}"</p>
-                <p className="font-medium text-sm text-foreground">{t.author}</p>
-              </div>
+                <p className="text-[#333333]/70 italic leading-relaxed mb-6 text-sm">"{t.quote}"</p>
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#F8E8E8] flex items-center justify-center text-[#E8B4B8] font-semibold text-sm">
+                    {t.author.charAt(0)}
+                  </div>
+                  <p className="font-semibold text-sm text-[#333333]">{t.author}</p>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Instagram Gallery Strip */}
-      <section className="py-24 bg-white">
-        <div className="container mx-auto px-4 md:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl font-semibold mb-2">Follow The Magic</h2>
-            <p className="text-foreground/60 text-sm">@nayanikaboutique</p>
-          </div>
-          
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+
+      {/* ── GALLERY STRIP ── */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-5 md:px-10">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex justify-between items-end mb-8"
+          >
+            <div>
+              <p className="text-xs uppercase tracking-[0.18em] text-[#E8B4B8] font-semibold mb-1">Follow The Magic</p>
+              <h2 className="text-2xl md:text-3xl font-serif font-semibold text-[#333333]">@nayanikaboutique</h2>
+            </div>
+            <Link href="/gallery" className="text-sm text-[#E8B4B8] font-medium hover:text-[#B07A7E] transition-colors flex items-center gap-1" data-testid="link-view-gallery">
+              View Gallery <ArrowRight className="w-4 h-4" />
+            </Link>
+          </motion.div>
+
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
             {galleryImages.slice(0, 4).map((img, i) => (
-              <div key={i} className="aspect-square rounded-xl overflow-hidden group cursor-pointer relative">
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="aspect-square rounded-2xl overflow-hidden group cursor-pointer relative"
+                data-testid={`img-gallery-strip-${i}`}
+              >
                 <img src={img} alt="Gallery" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                  <Heart className="w-8 h-8 text-white" />
+                  <Heart className="w-7 h-7 text-white drop-shadow" />
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
+
     </div>
   );
 }

@@ -6,15 +6,30 @@ export interface CartItem extends Product {
   size: string;
 }
 
+export type OrderStatus = "placed" | "processing" | "shipped" | "delivered";
+
+export interface Order {
+  id: string;
+  items: CartItem[];
+  total: number;
+  date: string;
+  status: OrderStatus;
+  customerName: string;
+  address: string;
+  estimatedDelivery: string;
+}
+
 interface ShopContextType {
   cart: CartItem[];
   wishlist: string[];
+  orders: Order[];
   addToCart: (product: Product, size: string) => void;
   removeFromCart: (productId: string, size: string) => void;
   updateQuantity: (productId: string, size: string, quantity: number) => void;
   clearCart: () => void;
   toggleWishlist: (productId: string) => void;
   isInWishlist: (productId: string) => boolean;
+  placeOrder: (customerName: string, address: string) => Order;
   cartTotal: number;
   cartCount: number;
 }
@@ -24,14 +39,17 @@ const ShopContext = createContext<ShopContextType | undefined>(undefined);
 export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [wishlist, setWishlist] = useState<string[]>([]);
+  const [orders, setOrders] = useState<Order[]>([]);
 
   // Load from localStorage on mount
   useEffect(() => {
     try {
       const savedCart = localStorage.getItem("nayanika_cart");
       const savedWishlist = localStorage.getItem("nayanika_wishlist");
+      const savedOrders = localStorage.getItem("nayanika_orders");
       if (savedCart) setCart(JSON.parse(savedCart));
       if (savedWishlist) setWishlist(JSON.parse(savedWishlist));
+      if (savedOrders) setOrders(JSON.parse(savedOrders));
     } catch (e) {
       console.error("Failed to load shop state from local storage", e);
     }
@@ -45,6 +63,10 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     localStorage.setItem("nayanika_wishlist", JSON.stringify(wishlist));
   }, [wishlist]);
+
+  useEffect(() => {
+    localStorage.setItem("nayanika_orders", JSON.stringify(orders));
+  }, [orders]);
 
   const addToCart = (product: Product, size: string) => {
     setCart((prev) => {
@@ -85,6 +107,27 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
 
   const isInWishlist = (productId: string) => wishlist.includes(productId);
 
+  const placeOrder = (customerName: string, address: string): Order => {
+    const now = new Date();
+    const estimated = new Date(now);
+    estimated.setDate(estimated.getDate() + 7);
+
+    const order: Order = {
+      id: `NYN-${Date.now().toString().slice(-6)}`,
+      items: [...cart],
+      total: cart.reduce((t, i) => t + i.price * i.quantity, 0),
+      date: now.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+      status: "placed",
+      customerName,
+      address,
+      estimatedDelivery: estimated.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+    };
+
+    setOrders((prev) => [order, ...prev]);
+    clearCart();
+    return order;
+  };
+
   const cartTotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   const cartCount = cart.reduce((count, item) => count + item.quantity, 0);
 
@@ -93,12 +136,14 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       value={{
         cart,
         wishlist,
+        orders,
         addToCart,
         removeFromCart,
         updateQuantity,
         clearCart,
         toggleWishlist,
         isInWishlist,
+        placeOrder,
         cartTotal,
         cartCount,
       }}

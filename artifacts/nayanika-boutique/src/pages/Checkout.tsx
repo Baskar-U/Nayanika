@@ -7,9 +7,10 @@ import { Button } from "@/components/ui/button";
 
 export function Checkout() {
   const [, setLocation] = useLocation();
-  const { cart, cartTotal, clearCart } = useShop();
+  const { cart, cartTotal, placeOrder } = useShop();
   const [step, setStep] = useState(1);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [placedOrderId, setPlacedOrderId] = useState("");
 
   // Form State
   const [formData, setFormData] = useState({
@@ -28,10 +29,11 @@ export function Checkout() {
   };
 
   const handlePlaceOrder = () => {
+    const customerName = `${formData.firstName} ${formData.lastName}`.trim() || "Valued Customer";
+    const address = `${formData.address}, ${formData.city}, ${formData.state} - ${formData.pincode}`;
+    const order = placeOrder(customerName, address);
+    setPlacedOrderId(order.id);
     setIsSuccess(true);
-    setTimeout(() => {
-      clearCart();
-    }, 1000);
   };
 
   if (cart.length === 0 && !isSuccess) {
@@ -44,25 +46,36 @@ export function Checkout() {
 
   if (isSuccess) {
     return (
-      <div className="min-h-screen pt-32 pb-20 flex items-center justify-center bg-background">
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.9 }}
+      <div className="min-h-screen pt-32 pb-20 flex items-center justify-center bg-[#FFFDF9]">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="bg-white p-12 rounded-3xl elegant-shadow text-center max-w-lg mx-auto"
+          transition={{ type: "spring", stiffness: 200, damping: 22 }}
+          className="bg-white p-10 md:p-14 rounded-3xl shadow-[0_8px_40px_rgba(232,180,184,0.18)] text-center max-w-md mx-auto border border-[#F8E8E8]"
         >
-          <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-6">
-            <Check className="w-10 h-10" />
-          </div>
-          <h2 className="text-3xl font-semibold mb-4 font-serif">Order Confirmed!</h2>
-          <p className="text-foreground/70 mb-8 leading-relaxed">
-            Thank you for choosing Nayanika. Your order <span className="font-medium text-foreground">#NYN-{Math.floor(Math.random() * 100000)}</span> has been placed successfully. We'll craft it with love.
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.2, type: "spring", stiffness: 260 }}
+            className="w-20 h-20 bg-[#F8E8E8] rounded-full flex items-center justify-center mx-auto mb-7"
+          >
+            <Check className="w-9 h-9 text-[#E8B4B8]" />
+          </motion.div>
+          <h2 className="text-3xl font-serif font-semibold text-[#333333] mb-3">Order Confirmed!</h2>
+          <p className="text-[#333333]/60 mb-2 leading-relaxed text-sm">
+            Thank you for choosing Nayanika. Your order has been placed successfully.
           </p>
-          <div className="flex flex-col gap-4">
-            <Button asChild size="lg" className="rounded-full bg-secondary hover:bg-secondary/90 w-full">
-              <Link href="/order-tracking">Track Order</Link>
+          <div className="inline-flex items-center gap-2 bg-[#F8E8E8] rounded-full px-5 py-2 mb-7 mt-2">
+            <span className="text-xs uppercase tracking-wider text-[#B07A7E] font-semibold">Order ID:</span>
+            <span className="text-sm font-bold text-[#333333] font-serif">{placedOrderId}</span>
+          </div>
+          <p className="text-[#333333]/50 text-xs mb-8">We'll start crafting your piece with love and care. Check your order status anytime in "My Orders".</p>
+          <div className="flex flex-col gap-3">
+            <Button asChild size="lg" className="rounded-full bg-[#E8B4B8] hover:bg-[#d9a0a4] text-white border-0 w-full shadow-[0_4px_16px_rgba(232,180,184,0.35)]">
+              <Link href="/my-orders">View My Orders</Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="rounded-full w-full">
-              <Link href="/">Return to Home</Link>
+            <Button asChild variant="outline" size="lg" className="rounded-full w-full border-[#E8B4B8]/50 text-[#B07A7E] hover:bg-[#F8E8E8]">
+              <Link href="/collections">Continue Shopping</Link>
             </Button>
           </div>
         </motion.div>
