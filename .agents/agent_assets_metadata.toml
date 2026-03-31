@@ -1,0 +1,73 @@
+uploads = []
+
+[[generated]]
+id = "QuSNSdrUnNZb5kqYuQQgb"
+uri = "file://artifacts/nayanika-boutique/public/images/saree-kanjivaram.png"
+type = "image"
+title = "Kanjivaram Silk Saree"
+
+[[generated]]
+id = "E_czBgBuvuKEKiCiKICEf"
+uri = "file://artifacts/nayanika-boutique/public/images/saree-banarasi.png"
+type = "image"
+title = "Banarasi Georgette Saree"
+
+[[generated]]
+id = "vtE6cyrJdFriKF-hgjCfU"
+uri = "file://artifacts/nayanika-boutique/public/images/blouse-mirror.png"
+type = "image"
+title = "Mirror Work Blouse"
+
+[[generated]]
+id = "YCgfNtX5IbYXjhxM0Fd7Q"
+uri = "file://artifacts/nayanika-boutique/public/images/party-lehenga.png"
+type = "image"
+title = "Party Wear Lehenga"
+
+[[generated]]
+id = "LbEp_6qenIelTZVVBzl1K"
+uri = "file://artifacts/nayanika-boutique/public/images/bridal-lehenga.png"
+type = "image"
+title = "Royal Bridal Lehenga"
+
+[[generated]]
+id = "bnKIh2ynaWZ_J4viGB5zd"
+uri = "file://artifacts/nayanika-boutique/public/images/ethnic-kurti.png"
+type = "image"
+title = "Ethnic Kurti Set"
+
+[[generated]]
+id = "2E99b6TCQyXnIVjqmNxFM"
+uri = "file://artifacts/nayanika-boutique/public/images/saree-chanderi.png"
+type = "image"
+title = "Chanderi Cotton Saree"
+
+[[generated]]
+id = "E2noXON4kgSi2ZRO5vq_Q"
+uri = "file://artifacts/nayanika-boutique/public/images/saree-tussar.png"
+type = "image"
+title = "Tussar Silk Saree"
+
+[[generated]]
+id = "1ocitzwbzq8A_LEgDLpZX"
+uri = "file://artifacts/nayanika-boutique/public/images/blouse-rawsilk.png"
+type = "image"
+title = "Raw Silk Blouse"
+
+[[generated]]
+id = "Tz2gIhhDKiP2aVmLMOYYZ"
+uri = "file://artifacts/nayanika-boutique/public/images/blouse-velvet.png"
+type = "image"
+title = "Velvet Bridal Blouse"
+
+[[outputs]]
+id = "jmKiPdDhyCK7mhk30Gl4z"
+uri = "file://artifacts/nayanika-boutique/public/images/hero-bg.jpg"
+type = "image"
+title = "luxury Indian boutique interior, sunlit, rose gold accents"
+
+[[outputs]]
+id = "rUzBfMTdCw8af28tWVPHa"
+uri = "file://artifacts/nayanika-boutique/public/images/about-designer.jpg"
+type = "image"
+title = "elegant female fashion designer in a sunlit atelier"

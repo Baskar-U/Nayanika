@@ -1,0 +1,308 @@
+You are a senior UI/UX designer, product designer, and full-stack developer.
+
+Build a premium, elegant, soft-toned, fully functional e-commerce boutique website for:
+
+✨ Nayanika – The Magical Wardrobe ✨
+
+
+-----------------------------------
+
+🎯 GOAL:
+
+Create a luxury boutique website with a soft, feminine, and pleasant design that:
+
+- Feels calm, elegant, and premium
+- Attracts high-end and modern customers
+- Supports full e-commerce (cart + checkout + payment)
+- Encourages custom design enquiries
+
+-----------------------------------
+
+🎨 DESIGN STYLE (VERY IMPORTANT):
+
+Theme:
+- Soft luxury boutique
+- Feminine + minimal + elegant
+
+Font:
+- Primary: Poppins (clean, modern, consistent)
+
+Color Palette (LIGHT & PLEASANT):
+
+- Primary: Soft blush pink (#F8E8E8)
+- Secondary: Ivory (#FFFDF9)
+- Accent: Rose gold (#E8B4B8)
+- Highlight: Lavender tint (#F3E8FF)
+- Text: Soft dark grey (#333333)
+
+UI Feel:
+- Light & airy
+- Spacious layout
+- Calm and premium
+- Boutique aesthetic
+
+-----------------------------------
+
+🖼️ VISUAL DESIGN:
+
+- Bright, soft lighting images
+- Elegant fashion photography
+- Clean white backgrounds
+- Minimal shadows
+- Rounded cards
+
+Effects:
+- Soft hover zoom
+- Fade-in animations
+- Smooth transitions
+
+NO:
+- Dark backgrounds
+- Heavy contrast
+- Loud colors
+
+-----------------------------------
+
+📄 WEBSITE STRUCTURE:
+
+Home  
+About  
+Collections (Shop)  
+Product Details  
+Cart  
+Checkout  
+Order Tracking  
+Custom Design  
+Gallery  
+Contact  
+
+
+-----------------------------------
+
+🏠 HOME PAGE:
+
+Hero Section:
+
+- Background: Elegant boutique/fashion image
+- Title:
+  “Elegance in Every Stitch”
+
+- Subtitle:
+  “Custom Designed Outfits Crafted Just for You”
+
+- CTA:
+  - “Explore Collection”
+  - “Book Consultation”
+
+- Soft fade + slide animation
+
+-----------------------------------
+
+👗 COLLECTIONS PAGE (E-COMMERCE):
+
+Categories:
+
+- Sarees
+- Designer Blouses
+- Party Wear
+- Bridal Wear
+- Ethnic Wear
+
+Product Cards:
+
+- Image
+- Product Name
+- Price
+- Rating ⭐
+- Add to Cart
+- Wishlist ❤️
+
+Hover:
+- soft zoom + shadow
+
+Filters:
+- Price
+- Category
+- New / Popular
+
+-----------------------------------
+
+🧾 PRODUCT DETAILS PAGE:
+
+- Large clean images
+- Zoom effect
+- Fabric details
+- Description
+- Size selection
+
+Buttons:
+- Add to Cart
+- Buy Now
+- Order via WhatsApp
+
+-----------------------------------
+
+🛒 CART SYSTEM:
+
+- Slide-in cart drawer
+- Update quantity
+- Remove items
+- Show total price
+
+-----------------------------------
+
+💳 CHECKOUT SYSTEM:
+
+Steps:
+
+1. Customer Details  
+2. Address  
+3. Payment  
+
+Payment Integration:
+
+- Razorpay (UPI, GPay, PhonePe)
+- Cards
+- Optional COD
+
+-----------------------------------
+
+📦 ORDER TRACKING:
+
+- Enter Order ID
+- Show status:
+
+  - Order Placed
+  - Processing
+  - Shipped
+  - Delivered
+
+Clean minimal UI
+
+-----------------------------------
+
+🧵 CUSTOM DESIGN PAGE:
+
+Section:
+
+“Design Your Dream Outfit”
+
+Form:
+
+- Name
+- Phone
+- Occasion
+- Description
+- Upload inspiration image
+
+CTA:
+- “Request Custom Design”
+
+-----------------------------------
+
+🖼️ GALLERY:
+
+- Soft grid layout
+- Clean spacing
+- Lightbox preview
+
+-----------------------------------
+
+⭐ TESTIMONIALS:
+
+- Elegant cards
+- Soft shadows
+- Real reviews
+
+-----------------------------------
+
+📞 CONTACT:
+
+- Address
+- Phone
+- WhatsApp button
+- Google Maps
+- Contact form
+
+-----------------------------------
+
+📱 MOBILE DESIGN:
+
+- Fully responsive
+- Bottom sticky navigation:
+
+  - Home
+  - Shop
+  - Cart
+  - WhatsApp
+
+-----------------------------------
+
+⚙️ TECH STACK:
+
+Frontend:
+- Next.js + Tailwind CSS
+
+Backend:
+- Firebase / Node.js
+
+Database:
+- MongoDB / Firebase
+
+Payments:
+- Razorpay
+
+-----------------------------------
+
+✨ EXTRA FEATURES:
+
+- Wishlist
+- User login
+- Order history
+- Instagram feed
+- WhatsApp integration
+
+-----------------------------------
+
+🎬 ANIMATIONS:
+
+- Fade-in sections
+- Smooth scrolling
+- Soft hover interactions
+
+-----------------------------------
+
+⚠️ DESIGN RULES:
+
+- Keep everything LIGHT and PLEASANT
+- Use lots of white space
+- Focus on elegance
+- Avoid clutter
+- Maintain boutique feel
+
+-----------------------------------
+
+🎯 FINAL EXPERIENCE:
+
+User should feel:
+
+- “This is a premium boutique”
+- “Design is soft and beautiful”
+- “I want to shop here”
+
+-----------------------------------
+
+💰 BUSINESS IMPACT:
+
+- Online sales enabled
+- Premium branding
+- More enquiries
+- Better customer trust
+
+-----------------------------------
+
+🔥 OUTPUT:
+
+- Fully functional e-commerce website
+- Clean UI
+- Production-ready
