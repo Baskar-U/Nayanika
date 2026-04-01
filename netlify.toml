@@ -1,13 +1,12 @@
 [build]
-  base      = "."
-  command   = "npm install -g pnpm && pnpm install --frozen-lockfile && pnpm --filter @workspace/nayanika-boutique run build"
-  publish   = "artifacts/nayanika-boutique/dist/public"
+  base    = "artifacts/nayanika-boutique"
+  command = "npm install -g pnpm && pnpm install --frozen-lockfile && npm run build:netlify"
+  publish = "dist"
 
 [build.environment]
   NODE_VERSION = "20"
-  PORT         = "3000"
-  BASE_PATH    = "/"
 
+# SPA fallback — all routes served by index.html
 [[redirects]]
   from   = "/*"
   to     = "/index.html"
