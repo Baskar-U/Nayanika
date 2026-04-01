@@ -31,12 +31,12 @@ export function Home() {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative min-h-screen flex flex-col overflow-hidden">
 
-        {/* Full-bleed background image with parallax */}
-        <motion.div style={{ y: heroY }} className="absolute inset-0 z-0 scale-105">
+        {/* Hero image — anchored to the right, full height portrait */}
+        <motion.div style={{ y: heroY }} className="absolute inset-0 z-0 overflow-hidden">
           <img
             src="/images/hero-fashion.png"
             alt="Nayanika – Luxury Indian Fashion"
-            className="w-full h-full object-cover object-[95%_5%]"
+            className="absolute right-0 top-0 h-[110%] w-auto object-cover object-top"
           />
         </motion.div>
 
