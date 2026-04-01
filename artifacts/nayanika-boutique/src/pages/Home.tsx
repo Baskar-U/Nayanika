@@ -31,17 +31,17 @@ export function Home() {
       {/* ── HERO ── */}
       <section ref={heroRef} className="relative min-h-screen flex flex-col overflow-hidden">
 
-        {/* Hero image — anchored to the right, full height portrait */}
-        <motion.div style={{ y: heroY }} className="absolute inset-0 z-0 overflow-hidden">
+        {/* Hero image — clipped on left, anchored right, zoomed in */}
+        <motion.div style={{ y: heroY }} className="absolute top-0 bottom-0 right-0 left-[42%] z-0 overflow-hidden">
           <img
             src="/images/hero-fashion.png"
             alt="Nayanika – Luxury Indian Fashion"
-            className="absolute right-0 top-0 h-[110%] w-auto object-cover object-top"
+            className="absolute right-0 top-0 h-[130%] w-auto object-cover object-top"
           />
         </motion.div>
 
-        {/* Gradient overlays — solid left column for text, clears sharply so face is vivid */}
-        <div className="absolute inset-0 z-[1]" style={{background: "linear-gradient(to right, #FFFDF9 0%, #FFFDF9 35%, rgba(255,253,249,0.55) 52%, transparent 68%)"}} />
+        {/* Gradient overlays — solid opaque left, fades at image boundary */}
+        <div className="absolute inset-0 z-[1]" style={{background: "linear-gradient(to right, #FFFDF9 0%, #FFFDF9 44%, rgba(255,253,249,0.35) 57%, transparent 72%)"}} />
         <div className="absolute inset-0 z-[1] bg-gradient-to-t from-[#FFFDF9]/70 via-transparent to-transparent" />
 
         {/* Main hero content */}
